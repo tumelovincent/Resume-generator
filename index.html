@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SA Resume Builder - Professional CV Creator</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>🇿🇦 SA Resume Builder</h1>
+            <p class="tagline">Create Professional CVs for the South African Market</p>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Edit Form Section -->
+            <div class="edit-section">
+                <h2>Edit Your CV</h2>
+                <form id="resumeForm">
+                    <!-- Personal Information -->
+                    <div class="form-section">
+                        <h3>Personal Information</h3>
+                        <div class="form-group">
+                            <label for="fullName">Full Name *</label>
+                            <input type="text" id="fullName" required placeholder="e.g., Thabo Mbeki">
+                        </div>
+                        <div class="form-group">
+                            <label for="jobTitle">Professional Title *</label>
+                            <input type="text" id="jobTitle" required placeholder="e.g., Software Developer">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">Email *</label>
+                                <input type="email" id="email" required placeholder="thabo@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number *</label>
+                                <input type="tel" id="phone" required placeholder="+27 XX XXX XXXX">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="city">City</label>
+                                <input type="text" id="city" placeholder="Johannesburg">
+                            </div>
+                            <div class="form-group">
+                                <label for="province">Province</label>
+                                <select id="province">
+                                    <option value="">Select Province</option>
+                                    <option value="Gauteng">Gauteng</option>
+                                    <option value="Western Cape">Western Cape</option>
+                                    <option value="KwaZulu-Natal">KwaZulu-Natal</option>
+                                    <option value="Eastern Cape">Eastern Cape</option>
+                                    <option value="Free State">Free State</option>
+                                    <option value="Limpopo">Limpopo</option>
+                                    <option value="Mpumalanga">Mpumalanga</option>
+                                    <option value="North West">North West</option>
+                                    <option value="Northern Cape">Northern Cape</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="linkedin">LinkedIn Profile</label>
+                            <input type="url" id="linkedin" placeholder="https://linkedin.com/in/yourprofile">
+                        </div>
+                    </div>
+
+                    <!-- Professional Summary -->
+                    <div class="form-section">
+                        <h3>Professional Summary</h3>
+                        <div class="form-group">
+                            <label for="summary">About You *</label>
+                            <textarea id="summary" rows="4" required placeholder="Brief professional summary highlighting your key skills and experience..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Work Experience -->
+                    <div class="form-section">
+                        <h3>Work Experience</h3>
+                        <div id="experienceContainer">
+                            <div class="experience-item">
+                                <div class="form-group">
+                                    <label>Job Title *</label>
+                                    <input type="text" class="exp-title" required placeholder="e.g., Senior Developer">
+                                </div>
+                                <div class="form-group">
+                                    <label>Company Name *</label>
+                                    <input type="text" class="exp-company" required placeholder="e.g., Tech Company (Pty) Ltd">
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Start Date *</label>
+                                        <input type="month" class="exp-start" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>End Date</label>
+                                        <input type="month" class="exp-end" placeholder="Leave empty if current">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Responsibilities & Achievements</label>
+                                    <textarea class="exp-description" rows="3" placeholder="Describe your key responsibilities and achievements..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" class="btn-secondary" onclick="addExperience()">+ Add Experience</button>
+                    </div>
+
+                    <!-- Education -->
+                    <div class="form-section">
+                        <h3>Education</h3>
+                        <div id="educationContainer">
+                            <div class="education-item">
+                                <div class="form-group">
+                                    <label>Degree/Qualification *</label>
+                                    <input type="text" class="edu-degree" required placeholder="e.g., Bachelor of Science in Computer Science">
+                                </div>
+                                <div class="form-group">
+                                    <label>Institution *</label>
+                                    <input type="text" class="edu-institution" required placeholder="e.g., University of Cape Town">
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Year Completed *</label>
+                                        <input type="number" class="edu-year" required placeholder="2020" min="1950" max="2100">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Grade/Result</label>
+                                        <input type="text" class="edu-grade" placeholder="e.g., Cum Laude">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" class="btn-secondary" onclick="addEducation()">+ Add Education</button>
+                    </div>
+
+                    <!-- Skills -->
+                    <div class="form-section">
+                        <h3>Skills</h3>
+                        <div class="form-group">
+                            <label for="skills">Your Skills (comma-separated) *</label>
+                            <textarea id="skills" rows="3" required placeholder="e.g., JavaScript, Python, Project Management, Communication, Team Leadership"></textarea>
+                            <small>Separate each skill with a comma</small>
+                        </div>
+                    </div>
+
+                    <!-- Languages -->
+                    <div class="form-section">
+                        <h3>Languages</h3>
+                        <div class="form-group">
+                            <label for="languages">Languages (comma-separated)</label>
+                            <input type="text" id="languages" placeholder="e.g., English (Fluent), Afrikaans (Native), Zulu (Conversational)">
+                            <small>Include proficiency level if applicable</small>
+                        </div>
+                    </div>
+
+                    <!-- References -->
+                    <div class="form-section">
+                        <h3>References</h3>
+                        <div class="form-group">
+                            <label for="references">References</label>
+                            <textarea id="references" rows="2" placeholder="Available upon request (or provide specific references)"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-primary" onclick="updatePreview()">👁️ Update Preview</button>
+                        <button type="button" class="btn-success" onclick="downloadPDF()">📥 Download PDF</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Preview Section -->
+            <div class="preview-section">
+                <h2>CV Preview</h2>
+                <div id="resumePreview" class="resume-preview">
+                    <div class="resume-content">
+                        <!-- Header -->
+                        <div class="resume-header">
+                            <h1 id="preview-name">Your Name</h1>
+                            <h2 id="preview-title">Professional Title</h2>
+                            <div class="contact-info">
+                                <span id="preview-email">email@example.com</span>
+                                <span class="separator">|</span>
+                                <span id="preview-phone">+27 XX XXX XXXX</span>
+                                <span class="separator" id="location-separator">|</span>
+                                <span id="preview-location">Location</span>
+                                <span class="separator" id="linkedin-separator">|</span>
+                                <span id="preview-linkedin">LinkedIn</span>
+                            </div>
+                        </div>
+
+                        <!-- Summary -->
+                        <div class="resume-section">
+                            <h3>Professional Summary</h3>
+                            <p id="preview-summary">Your professional summary will appear here...</p>
+                        </div>
+
+                        <!-- Experience -->
+                        <div class="resume-section">
+                            <h3>Work Experience</h3>
+                            <div id="preview-experience">
+                                <p class="placeholder">Add your work experience in the form</p>
+                            </div>
+                        </div>
+
+                        <!-- Education -->
+                        <div class="resume-section">
+                            <h3>Education</h3>
+                            <div id="preview-education">
+                                <p class="placeholder">Add your education details in the form</p>
+                            </div>
+                        </div>
+
+                        <!-- Skills -->
+                        <div class="resume-section">
+                            <h3>Skills</h3>
+                            <div id="preview-skills" class="skills-list">
+                                <p class="placeholder">Add your skills in the form</p>
+                            </div>
+                        </div>
+
+                        <!-- Languages -->
+                        <div class="resume-section" id="languages-section">
+                            <h3>Languages</h3>
+                            <p id="preview-languages">Add your language proficiencies</p>
+                        </div>
+
+                        <!-- References -->
+                        <div class="resume-section" id="references-section">
+                            <h3>References</h3>
+                            <p id="preview-references">Available upon request</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>© 2025 SA Resume Builder - Empowering South African Job Seekers</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
